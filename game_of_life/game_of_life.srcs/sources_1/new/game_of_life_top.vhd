@@ -2,7 +2,7 @@
 -- Module Name: game_of_life_top
 -- Target Devices: ALINX AX7Z020B (XC7Z020-2CLG400I), solo PL
 -- Description: Juego de la Vida de Conway por HDMI, 640x480 @ 60 Hz.
---   Tablero de 80 x 60 celdas de 8 x 8 pixeles (toroidal).
+--   Tablero de 160 x 120 celdas de 4 x 4 pixeles (toroidal).
 --   Reloj: 50 MHz (U18) -> MMCM -> 25 MHz pixel, 125 MHz serial (DDR 10:1).
 --   Las generaciones se calculan al inicio del blanking vertical.
 --
@@ -35,8 +35,8 @@ end game_of_life_top;
 
 architecture Behavioral of game_of_life_top is
 
-    constant COLS : positive := 80;
-    constant ROWS : positive := 60;
+    constant COLS : positive := 160;
+    constant ROWS : positive := 120;
 
     -- 640x480 @ 60 Hz (pixel 25 MHz), sincronias negativas
     constant H_VISIBLE : integer := 640;
@@ -213,7 +213,7 @@ begin
     ------------------------------------------------------------------------
     -- Tablero
     ------------------------------------------------------------------------
-    rd_row <= vcount / 8 when vcount < V_VISIBLE else 0;
+    rd_row <= vcount / 4 when vcount < V_VISIBLE else 0;
 
     core : entity work.life_core
         generic map (COLS => COLS, ROWS => ROWS)
@@ -253,9 +253,9 @@ begin
             de2 <= de1;
             hs2 <= hs1;
             vs2 <= vs1;
-            if x1(2 downto 0) = "111" or y1(2 downto 0) = "111" then
+            if x1(1 downto 0) = "11" or y1(1 downto 0) = "11" then
                 rgb <= COLOR_GRID;
-            elsif row_data(to_integer(x1(9 downto 3)) mod COLS) = '1' then
+            elsif row_data(to_integer(x1(9 downto 2)) mod COLS) = '1' then
                 rgb <= COLOR_ALIVE;
             else
                 rgb <= COLOR_DEAD;
