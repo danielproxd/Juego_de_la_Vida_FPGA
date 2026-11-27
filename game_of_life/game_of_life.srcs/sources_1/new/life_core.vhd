@@ -96,7 +96,7 @@ architecture Behavioral of life_core is
             if dn(l)  = '1' then n := n + 1; end if;
             if dn(c)  = '1' then n := n + 1; end if;
             if dn(d)  = '1' then n := n + 1; end if;
-            if n = 3 or (n = 2 and cur(c) = '1') then
+            if n = 3 or (n = 2 and cur(c) = '1') or (n = 6 and cur(c) = '0') then
                 r(c) := '1';
             else
                 r(c) := '0';
