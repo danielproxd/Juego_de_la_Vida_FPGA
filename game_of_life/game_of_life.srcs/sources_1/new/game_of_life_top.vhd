@@ -6,7 +6,7 @@
 --   Reloj: 50 MHz (U18) -> MMCM -> 25 MHz pixel, 125 MHz serial (DDR 10:1).
 --   Las generaciones se calculan al inicio del blanking vertical.
 --
---   KEY1 : cargar patron inicial (Gosper glider gun + acorn)
+--   KEY1 : cargar patron inicial (Gosper glider gun + acorn + glider)
 --   KEY2 : llenar el tablero al azar
 --   KEY3 : pausa / continuar
 --   KEY4 : cambiar velocidad (1, 2, 4, 10, 20, 60 generaciones/s)

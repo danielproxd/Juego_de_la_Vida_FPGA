@@ -5,7 +5,7 @@
 --   (ROWS ciclos) sobreescribiendo en sitio; se guardan las filas viejas que
 --   aun hacen falta (la anterior y la fila 0 para cerrar el toro).
 --   Comandos (pulsos de 1 ciclo, solo se aceptan si busy = '0'):
---     cmd_load   : carga el patron inicial (Gosper glider gun + acorn)
+--     cmd_load   : carga el patron inicial (Gosper glider gun + acorn + glider)
 --     cmd_random : llena el tablero con bits de un LFSR (COLS*ROWS ciclos)
 --     cmd_step   : calcula la siguiente generacion
 ----------------------------------------------------------------------------------
@@ -55,6 +55,9 @@ architecture Behavioral of life_core is
     constant ACORN : points_t := (
         (1,0),(3,1),(0,2),(1,2),(4,2),(5,2),(6,2));
 
+    constant GLIDER : points_t := (
+        (1,0),(2,1),(0,2),(1,2),(2,2));
+
     function place(g : grid_t; p : points_t; x0, y0 : natural) return grid_t is
         variable r : grid_t := g;
     begin
@@ -69,6 +72,7 @@ architecture Behavioral of life_core is
     begin
         g := place(g, GOSPER_GUN, 2, 2);
         g := place(g, ACORN, COLS*2/3, ROWS*2/3);
+        g := place(g, GLIDER, 40, 48);
         return g;
     end function;
 
