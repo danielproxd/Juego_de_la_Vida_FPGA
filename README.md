@@ -3,6 +3,7 @@
 **Integrantes:**
 
 - Daniel Banda Hernández
+- Diego Azariel Angelo Fausto Hernández
 
 **Video:** [enlace al video](PENDIENTE)
 
